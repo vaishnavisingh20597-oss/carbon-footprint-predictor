@@ -159,4 +159,14 @@ streamlit run dashboard.py
 
 
 \## Project Structure
+carbon-footprint-predictor/
 
+├── dashboard.py
+
+├── app.py
+
+├── model.pkl
+
+├── Steel_industry_data.csv
+
+└── requirements.txt
