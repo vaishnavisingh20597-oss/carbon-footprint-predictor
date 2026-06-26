@@ -1,28 +1,12 @@
-\# 🌿 Carbon Footprint Predictor for Smart Manufacturing
+\# Carbon Footprint Predictor for Smart Manufacturing
 
 
 
-An AI-powered CO₂ emission prediction system for steel manufacturing plants, built to support carbon neutrality goals in industrial operations.
+A machine learning system that predicts real-time CO₂ emissions from steel manufacturing operations, built to support data-driven decision-making in industrial decarbonization.
 
 
 
-🔗 \*\*Live Demo:\*\* https://vaishnavisingh20597-oss-carbon-footprint-predi-dashboard-llnp28.streamlit.app/
-
-
-
-\---
-
-
-
-\## 📌 Problem Statement
-
-
-
-Manufacturing industries are among the largest contributors to global CO₂ emissions. Factory managers currently have no real-time way to predict carbon output before a production run begins — decisions are made reactively, after emissions have already occurred.
-
-
-
-This project solves that by predicting CO₂ emissions in real time based on factory operating conditions, enabling proactive, data-driven decisions that support Japan's GX (Green Transformation) carbon neutrality target of 2050.
+\*\*Live Demo:\*\* https://vaishnavisingh20597-oss-carbon-footprint-predi-dashboard-llnp28.streamlit.app/
 
 
 
@@ -30,37 +14,15 @@ This project solves that by predicting CO₂ emissions in real time based on fac
 
 
 
-\## 🎯 Key Features
+\## Overview
 
 
 
-\- \*\*Live CO₂ Predictor\*\* — adjust factory parameters and get instant emission predictions
-
-\- \*\*What-If Scenario Analysis\*\* — compare emissions across Light, Medium, and Maximum load types
-
-\- \*\*Data Insights Dashboard\*\* — visualize energy vs CO₂ correlations from real factory data
-
-\- \*\*Status Alerts\*\* — green, yellow, and red indicators for emission levels
+Manufacturing accounts for nearly a third of global CO₂ emissions, yet most factories only measure their carbon output after the fact. This project addresses that gap by training a predictive model on a full year of real steel factory sensor data — 35,040 readings at 15-minute intervals — to forecast CO₂ emissions before a production run begins.
 
 
 
-\---
-
-
-
-\## 📊 Dataset
-
-
-
-\- \*\*Source:\*\* UCI Machine Learning Repository — Steel Industry Energy Consumption
-
-\- \*\*Size:\*\* 35,040 readings (full year, every 15 minutes)
-
-\- \*\*Features:\*\* Energy usage, reactive power, power factor, load type, time of day
-
-\- \*\*Target:\*\* CO₂ emissions in tonnes (tCO₂)
-
-\- \*\*Missing values:\*\* None
+The result is a three-tab interactive dashboard that gives factory operators real-time carbon intelligence: a live predictor, a scenario comparison tool, and an underlying data analysis view.
 
 
 
@@ -68,7 +30,11 @@ This project solves that by predicting CO₂ emissions in real time based on fac
 
 
 
-\## 🤖 Machine Learning Model
+\## Model Performance
+
+
+
+Two models were trained and evaluated:
 
 
 
@@ -76,17 +42,13 @@ This project solves that by predicting CO₂ emissions in real time based on fac
 
 |-------|----------|------|
 
-| Random Forest | \*\*0.9949\*\* | 0.0012 |
+| Random Forest | 0.9949 | 0.0012 |
 
 | XGBoost | 0.9931 | 0.0014 |
 
 
 
-\*\*Winner: Random Forest\*\* — saved and deployed as the prediction engine.
-
-
-
-R² of 0.9949 means the model explains \*\*99.49% of the variation\*\* in CO₂ emissions.
+Random Forest was selected as the final model. An R² of 0.9949 means the model accounts for 99.49% of the variation in CO₂ output — trained on the UCI Steel Industry Energy Consumption dataset with zero missing values.
 
 
 
@@ -94,41 +56,25 @@ R² of 0.9949 means the model explains \*\*99.49% of the variation\*\* in CO₂ 
 
 
 
-\## 🛠️ Tech Stack
+\## Dashboard Features
 
 
 
-| Layer | Technology |
+\*\*Live Predictor\*\*
 
-|-------|-----------|
-
-| Data Processing | Python, Pandas, NumPy |
-
-| Machine Learning | Scikit-learn, XGBoost |
-
-| Dashboard | Streamlit, Plotly |
-
-| Deployment | Streamlit Community Cloud |
-
-| Version Control | Git, GitHub |
+Adjust factory parameters — energy usage, load type, power factor, time of day — and receive an instant CO₂ prediction with a low, moderate, or high emissions status indicator.
 
 
 
-\---
+\*\*What-If Scenario Analysis\*\*
+
+A line chart comparing predicted CO₂ output across Light, Medium, and Maximum load types at varying energy levels. Designed to help operators simulate operational decisions before committing to them.
 
 
 
-\## 🌏 Policy Relevance
+\*\*Data Insights\*\*
 
-
-
-This project directly aligns with:
-
-\- \*\*Japan's GX (Green Transformation) Policy\*\* — carbon neutrality by 2050
-
-\- \*\*METI's Green Innovation Fund\*\* — ¥2 trillion investment in industrial decarbonization
-
-\- \*\*EU Carbon Border Adjustment Mechanism (CBAM)\*\* — helping Japanese manufacturers reduce compliance costs on carbon-heavy exports
+Distribution plots and scatter analysis showing the relationship between energy consumption and emissions across the full dataset. Builds transparency around what the model learned.
 
 
 
@@ -136,7 +82,61 @@ This project directly aligns with:
 
 
 
-\## 🚀 How to Run Locally
+\## Dataset
+
+
+
+\- Source: UCI Machine Learning Repository — Steel Industry Energy Consumption
+
+\- Records: 35,040 (one full year, 15-minute intervals)
+
+\- Features: energy usage, reactive power, power factor, load type, time of day, day of week
+
+\- Target variable: CO₂ emissions in tonnes (tCO₂)
+
+\- Missing values: none
+
+
+
+\---
+
+
+
+\## Tech Stack
+
+
+
+\- Data processing: Python, Pandas, NumPy
+
+\- Machine learning: Scikit-learn, XGBoost
+
+\- Dashboard: Streamlit, Plotly
+
+\- Deployment: Streamlit Community Cloud
+
+
+
+\---
+
+
+
+\## Policy Context
+
+
+
+Japan has committed to carbon neutrality by 2050. METI's GX (Green Transformation) policy directs significant investment toward decarbonizing industrial operations. Separately, the EU's Carbon Border Adjustment Mechanism (CBAM) creates direct financial pressure on carbon-intensive exporters — including Japanese steel manufacturers.
+
+
+
+A tool that makes carbon output visible and predictable at the operational level is a step toward addressing both.
+
+
+
+\---
+
+
+
+\## Running Locally
 
 
 
@@ -158,5 +158,5 @@ streamlit run dashboard.py
 
 
 
-\## 📁 Project Structure
+\## Project Structure
 
